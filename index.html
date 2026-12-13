@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ur" dir="rtl">
 <head>
@@ -100,6 +99,8 @@ button:hover{opacity:.9}
 .blue{background:#0b3a82}
 .red{background:#b42318}
 .yellow{background:#eab308;color:#111}
+.purple{background:#6d28d9}
+.orange{background:#ea580c}
 
 .tablewrap{overflow-x:auto}
 
@@ -116,9 +117,7 @@ border-bottom:1px solid #e2e8f0;
 text-align:center;
 }
 
-th{
-background:#e8eef7;
-}
+th{background:#e8eef7}
 
 .good{color:#08783f;font-weight:bold}
 .bad{color:#b42318;font-weight:bold}
@@ -157,6 +156,30 @@ text-align:center;
 display:block;
 font-size:18px;
 margin-top:8px;
+}
+
+.toneBox{
+background:#f5f3ff;
+border:1px solid #ddd6fe;
+padding:14px;
+border-radius:12px;
+margin-top:14px;
+}
+
+.toneBox label{
+color:#5b21b6;
+font-size:15px;
+}
+
+.toneBox select{
+border:1px solid #a78bfa;
+background:white;
+}
+
+.toneButtons{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:10px;
 }
 
 @media(max-width:600px){
@@ -265,6 +288,34 @@ Binance سے مارکیٹ ڈیٹا حاصل کیا جا رہا ہے۔
 <button class="blue" id="notifyBtn">🔔 موبائل نوٹیفکیشن آن کریں</button>
 <button class="yellow" id="soundBtn">🔊 آواز آن / آف</button>
 
+<div class="toneBox">
+
+<label>🎵 اپنی پسند کی فینسی الرٹ ٹون منتخب کریں</label>
+
+<select id="toneSelect">
+<option value="1">Tone 1 — Fancy Bell 🔔</option>
+<option value="2">Tone 2 — Digital Melody 🎶</option>
+<option value="3">Tone 3 — Sweet Chime ✨</option>
+<option value="4">Tone 4 — Alert Siren 🚨</option>
+<option value="5">Tone 5 — Piano Fancy 🎹</option>
+<option value="6">Tone 6 — Magic Sound 🪄</option>
+<option value="7">Tone 7 — Premium Notification 💎</option>
+<option value="8">Tone 8 — Rising Alert 📈</option>
+<option value="9">Tone 9 — Crystal Bell 💠</option>
+<option value="10">Tone 10 — Super Fancy 🎵</option>
+</select>
+
+<div class="toneButtons">
+<button class="purple" id="previewTone">▶ منتخب ٹون سنیں</button>
+<button class="orange" id="saveTone">💾 ٹون محفوظ کریں</button>
+</div>
+
+<p class="info">
+آپ اپنی پسند کی ٹون منتخب کریں۔ ٹارگٹ قریب آنے یا پہنچنے پر یہی ٹون بجے گی۔
+</p>
+
+</div>
+
 </section>
 
 <section class="card" id="records">
@@ -327,6 +378,7 @@ Binance سے مارکیٹ ڈیٹا حاصل کیا جا رہا ہے۔
 <script>
 
 const STORAGE_KEY="janjua_crypto_price_alert_pro";
+const TONE_KEY="janjua_selected_tone";
 
 let coins=JSON.parse(localStorage.getItem(STORAGE_KEY)||"[]");
 
@@ -336,7 +388,12 @@ let alerted={};
 let timer=null;
 let allSymbols=[];
 
+let selectedTone=Number(localStorage.getItem(TONE_KEY)||1);
+let audioContext=null;
+
 const $=id=>document.getElementById(id);
+
+/* RECORD SAVE */
 
 function save(){
 localStorage.setItem(STORAGE_KEY,JSON.stringify(coins));
@@ -354,6 +411,8 @@ return Number(n).toLocaleString("en-US",{
 maximumFractionDigits:8
 });
 }
+
+/* BINANCE COIN LIST */
 
 async function loadCoinList(){
 
@@ -387,6 +446,8 @@ $("marketStatus").textContent=
 
 }
 
+/* TARGET STATUS */
+
 function getStatus(item,price){
 
 if(!Number.isFinite(price)){
@@ -413,6 +474,8 @@ return {text:"انتظار کریں",cls:"wait"};
 
 }
 
+/* DISPLAY RECORDS */
+
 function render(){
 
 let totalValue=0;
@@ -437,7 +500,7 @@ return `
 <tr>
 <td><b>${item.symbol}</b></td>
 <td>${formatPrice(item.buyPrice)}</td>
-<td>${current?formatPrice(current):"—"}</td>
+<td>${Number.isFinite(current)?formatPrice(current):"—"}</td>
 <td>${formatPrice(item.quantity)}</td>
 <td>$${money(value)}</td>
 <td class="${pl>=0?'good':'bad'}">
@@ -478,6 +541,8 @@ totalPL>=0?"#08783f":"#b42318";
 
 }
 
+/* DELETE COIN */
+
 function removeCoin(index){
 
 if(confirm("کیا آپ یہ کوائن حذف کرنا چاہتے ہیں؟")){
@@ -489,29 +554,116 @@ save();
 
 }
 
-function beep(){
+/* FANCY TONE SYSTEM */
+
+function getAudioContext(){
+
+if(!audioContext){
+
+audioContext=new(
+window.AudioContext||window.webkitAudioContext
+)();
+
+}
+
+return audioContext;
+
+}
+
+const melodies={
+
+1:[880,1320,1760],
+
+2:[523,659,784,1046],
+
+3:[1046,1318,1568],
+
+4:[600,900,600,1200,600],
+
+5:[523,659,784,659,523],
+
+6:[784,1046,1318,1568],
+
+7:[880,1175,1568,1175],
+
+8:[500,700,900,1200,1500],
+
+9:[1318,1568,2093],
+
+10:[660,880,1320,1760,1320,880]
+
+};
+
+function playFancyTone(){
 
 if(!soundEnabled)return;
 
 try{
 
-let ctx=new(window.AudioContext||window.webkitAudioContext)();
+const ctx=getAudioContext();
+
+if(ctx.state==="suspended"){
+ctx.resume();
+}
+
+const tone=Number(selectedTone);
+const notes=melodies[tone]||melodies[1];
+
+notes.forEach((freq,index)=>{
 
 let osc=ctx.createOscillator();
 let gain=ctx.createGain();
 
+let start=ctx.currentTime+index*0.20;
+
+if(tone===4){
+osc.type="sawtooth";
+}
+else if(tone===5){
+osc.type="triangle";
+}
+else if(tone===6){
+osc.type="sine";
+}
+else{
+osc.type="triangle";
+}
+
+osc.frequency.setValueAtTime(freq,start);
+
+gain.gain.setValueAtTime(0.001,start);
+
+gain.gain.linearRampToValueAtTime(
+0.18,
+start+0.03
+);
+
+gain.gain.exponentialRampToValueAtTime(
+0.001,
+start+0.18
+);
+
 osc.connect(gain);
 gain.connect(ctx.destination);
 
-osc.frequency.value=900;
-gain.gain.value=0.15;
+osc.start(start);
+osc.stop(start+0.19);
 
-osc.start();
-osc.stop(ctx.currentTime+0.4);
+});
 
-}catch(e){}
+}catch(e){
+
+console.log("Audio Error",e);
 
 }
+
+}
+
+function beep(){
+playFancyTone();
+}
+
+/* PRICE ALERT */
 
 function sendAlert(item,type){
 
@@ -538,6 +690,8 @@ body:item.symbol+
 }
 
 }
+
+/* BINANCE LIVE PRICES */
 
 async function refreshPrices(){
 
@@ -587,15 +741,11 @@ let current=prices[item.symbol];
 let status=getStatus(item,current);
 
 if(status.cls==="near"){
-
 sendAlert(item,"near");
-
 }
 
 if(status.cls==="hit"){
-
 sendAlert(item,"hit");
-
 }
 
 });
@@ -614,6 +764,8 @@ $("marketStatus").textContent=
 }
 
 }
+
+/* ADD COIN */
 
 $("addBtn").onclick=()=>{
 
@@ -672,7 +824,11 @@ $("targetPrice").value="";
 
 };
 
+/* REFRESH BUTTON */
+
 $("refreshBtn").onclick=refreshPrices;
+
+/* NOTIFICATIONS */
 
 $("notifyBtn").onclick=async()=>{
 
@@ -691,6 +847,8 @@ alert(permission==="granted"
 
 };
 
+/* SOUND ON / OFF */
+
 $("soundBtn").onclick=()=>{
 
 soundEnabled=!soundEnabled;
@@ -698,9 +856,59 @@ soundEnabled=!soundEnabled;
 $("soundBtn").textContent=
 soundEnabled?"🔊 آواز آن":"🔇 آواز آف";
 
-if(soundEnabled)beep();
+if(soundEnabled){
+
+playFancyTone();
+
+}
 
 };
+
+/* TONE SELECT */
+
+$("toneSelect").value=selectedTone;
+
+$("toneSelect").onchange=function(){
+
+selectedTone=Number(this.value);
+
+localStorage.setItem(TONE_KEY,selectedTone);
+
+};
+
+/* PREVIEW TONE */
+
+$("previewTone").onclick=()=>{
+
+selectedTone=Number($("toneSelect").value);
+
+localStorage.setItem(TONE_KEY,selectedTone);
+
+if(!soundEnabled){
+
+soundEnabled=true;
+
+$("soundBtn").textContent="🔊 آواز آن";
+
+}
+
+playFancyTone();
+
+};
+
+/* SAVE TONE */
+
+$("saveTone").onclick=()=>{
+
+selectedTone=Number($("toneSelect").value);
+
+localStorage.setItem(TONE_KEY,selectedTone);
+
+alert("آپ کی پسند کی ٹون محفوظ ہو گئی۔");
+
+};
+
+/* SETTINGS */
 
 $("saveSettings").onclick=()=>{
 
@@ -724,6 +932,8 @@ alert("سیٹنگ محفوظ ہو گئی۔");
 
 };
 
+/* AUTO REFRESH */
+
 function startAutoRefresh(){
 
 if(timer)clearInterval(timer);
@@ -736,11 +946,15 @@ timer=setInterval(refreshPrices,seconds*1000);
 
 }
 
+/* LOAD SETTINGS */
+
 $("pkrRate").value=
 localStorage.getItem("janjua_pkr")||280;
 
 $("refreshSeconds").value=
 localStorage.getItem("janjua_refresh")||10;
+
+/* START APP */
 
 loadCoinList();
 
