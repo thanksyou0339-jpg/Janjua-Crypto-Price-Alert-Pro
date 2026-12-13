@@ -1,0 +1,756 @@
+
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>JANJUA CRYPTO PRICE ALERT PRO</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+margin:0;
+font-family:Arial,Tahoma,sans-serif;
+background:#eef2f7;
+color:#14213d;
+}
+
+header{
+background:linear-gradient(135deg,#061d49,#08783f);
+color:white;
+padding:18px;
+text-align:center;
+}
+
+header h1{margin:0;font-size:23px}
+header p{margin:8px 0 0;font-size:13px}
+
+nav{
+background:#09234d;
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+gap:8px;
+padding:10px;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+padding:10px 15px;
+border-radius:8px;
+font-size:14px;
+}
+
+nav a:hover{background:#08783f}
+
+.container{
+max-width:1100px;
+margin:auto;
+padding:12px;
+}
+
+.card{
+background:white;
+padding:15px;
+border-radius:14px;
+margin-bottom:14px;
+box-shadow:0 3px 10px #0001;
+}
+
+h2{
+font-size:18px;
+margin-top:0;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:12px;
+}
+
+label{
+display:block;
+font-weight:bold;
+font-size:13px;
+margin-bottom:6px;
+}
+
+input,select,button{
+width:100%;
+padding:12px;
+border:1px solid #cbd5e1;
+border-radius:9px;
+font-size:15px;
+}
+
+button{
+background:#08783f;
+color:white;
+border:none;
+font-weight:bold;
+cursor:pointer;
+margin-top:8px;
+}
+
+button:hover{opacity:.9}
+
+.blue{background:#0b3a82}
+.red{background:#b42318}
+.yellow{background:#eab308;color:#111}
+
+.tablewrap{overflow-x:auto}
+
+table{
+width:100%;
+border-collapse:collapse;
+min-width:750px;
+font-size:13px;
+}
+
+th,td{
+padding:10px 7px;
+border-bottom:1px solid #e2e8f0;
+text-align:center;
+}
+
+th{
+background:#e8eef7;
+}
+
+.good{color:#08783f;font-weight:bold}
+.bad{color:#b42318;font-weight:bold}
+
+.status{
+padding:5px 8px;
+border-radius:6px;
+font-weight:bold;
+display:inline-block;
+}
+
+.hit{background:#d1fae5;color:#065f46}
+.near{background:#fef3c7;color:#92400e}
+.wait{background:#e2e8f0;color:#334155}
+
+.info{
+font-size:12px;
+color:#64748b;
+line-height:1.7;
+}
+
+.stats{
+display:grid;
+grid-template-columns:repeat(3,minmax(0,1fr));
+gap:10px;
+}
+
+.stat{
+background:#f1f5f9;
+padding:12px;
+border-radius:10px;
+text-align:center;
+}
+
+.stat b{
+display:block;
+font-size:18px;
+margin-top:8px;
+}
+
+@media(max-width:600px){
+header h1{font-size:19px}
+nav{justify-content:space-around}
+nav a{padding:8px;font-size:12px}
+.grid{grid-template-columns:1fr}
+.stats{grid-template-columns:1fr}
+.container{padding:8px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>JANJUA CRYPTO PRICE ALERT PRO</h1>
+<p>BINANCE LIVE MARKET • PRICE TARGET • PROFIT & LOSS</p>
+</header>
+
+<nav>
+<a href="#add">کوائن شامل کریں</a>
+<a href="#market">مارکیٹ</a>
+<a href="#records">ریکارڈ</a>
+<a href="#settings">سیٹنگ</a>
+</nav>
+
+<div class="container">
+
+<section class="card" id="add">
+<h2>➕ اپنا کوائن اور ٹارگٹ شامل کریں</h2>
+
+<div class="grid">
+
+<div>
+<label>کوائن سرچ کریں</label>
+<input id="coinSearch" list="coinList" placeholder="BTCUSDT لکھیں">
+<datalist id="coinList"></datalist>
+</div>
+
+<div>
+<label>خریداری کی قیمت (USDT)</label>
+<input id="buyPrice" type="number" step="any" placeholder="مثلاً 90000">
+</div>
+
+<div>
+<label>آپ کے کوائن کی مقدار</label>
+<input id="quantity" type="number" step="any" placeholder="مثلاً 0.005">
+</div>
+
+<div>
+<label>مطلوبہ ٹارگٹ قیمت (USDT)</label>
+<input id="targetPrice" type="number" step="any" placeholder="مثلاً 95000">
+</div>
+
+<div>
+<label>الرٹ کی سمت</label>
+<select id="direction">
+<option value="up">اوپر جانے پر الرٹ</option>
+<option value="down">نیچے آنے پر الرٹ</option>
+</select>
+</div>
+
+<div>
+<label>ٹارگٹ کے قریب آنے کا فیصد</label>
+<input id="nearPercent" type="number" value="1" min="0" step="0.1">
+</div>
+
+</div>
+
+<button id="addBtn">کوائن محفوظ کریں</button>
+
+<p class="info">
+آپ خریداری کی قیمت، مقدار اور ٹارگٹ درج کریں۔
+ایپ Binance کی موجودہ قیمت کے ساتھ آپ کے ٹارگٹ کا موازنہ کرے گی۔
+</p>
+</section>
+
+<section class="card" id="market">
+<h2>📊 مارکیٹ رپورٹ</h2>
+
+<div class="stats">
+
+<div class="stat">
+موجودہ کوائنز
+<b id="coinCount">0</b>
+</div>
+
+<div class="stat">
+مجموعی موجودہ ویلیو
+<b id="totalValue">$0</b>
+</div>
+
+<div class="stat">
+مجموعی نفع / نقصان
+<b id="totalPL">$0</b>
+</div>
+
+</div>
+
+<p id="marketStatus" class="info">
+Binance سے مارکیٹ ڈیٹا حاصل کیا جا رہا ہے۔
+</p>
+
+<button class="blue" id="refreshBtn">🔄 ابھی ریفریش کریں</button>
+<button class="blue" id="notifyBtn">🔔 موبائل نوٹیفکیشن آن کریں</button>
+<button class="yellow" id="soundBtn">🔊 آواز آن / آف</button>
+
+</section>
+
+<section class="card" id="records">
+<h2>📋 آپ کے کوائنز کا ریکارڈ</h2>
+
+<div class="tablewrap">
+
+<table>
+
+<thead>
+<tr>
+<th>کوائن</th>
+<th>خرید قیمت</th>
+<th>موجودہ قیمت</th>
+<th>مقدار</th>
+<th>موجودہ ویلیو</th>
+<th>نفع / نقصان</th>
+<th>ٹارگٹ</th>
+<th>حالت</th>
+<th>حذف</th>
+</tr>
+</thead>
+
+<tbody id="tableBody"></tbody>
+
+</table>
+
+</div>
+
+</section>
+
+<section class="card" id="settings">
+<h2>⚙️ سیٹنگ</h2>
+
+<div class="grid">
+
+<div>
+<label>USDT سے PKR ریٹ</label>
+<input id="pkrRate" type="number" value="280">
+</div>
+
+<div>
+<label>خودکار ریفریش (سیکنڈ)</label>
+<input id="refreshSeconds" type="number" value="10" min="5">
+</div>
+
+</div>
+
+<button id="saveSettings">سیٹنگ محفوظ کریں</button>
+
+<p class="info">
+تمام ریکارڈ اسی براؤزر کے Local Storage میں محفوظ ہوتا ہے۔
+ایپ خود خرید و فروخت نہیں کرتی۔ یہ صرف قیمتوں کی نگرانی اور الرٹ فراہم کرتی ہے۔
+</p>
+
+</section>
+
+</div>
+
+<script>
+
+const STORAGE_KEY="janjua_crypto_price_alert_pro";
+
+let coins=JSON.parse(localStorage.getItem(STORAGE_KEY)||"[]");
+
+let prices={};
+let soundEnabled=true;
+let alerted={};
+let timer=null;
+let allSymbols=[];
+
+const $=id=>document.getElementById(id);
+
+function save(){
+localStorage.setItem(STORAGE_KEY,JSON.stringify(coins));
+render();
+}
+
+function money(n){
+return Number(n).toLocaleString("en-US",{
+maximumFractionDigits:4
+});
+}
+
+function formatPrice(n){
+return Number(n).toLocaleString("en-US",{
+maximumFractionDigits:8
+});
+}
+
+async function loadCoinList(){
+
+try{
+
+const res=await fetch(
+"https://api.binance.com/api/v3/exchangeInfo"
+);
+
+const data=await res.json();
+
+allSymbols=data.symbols
+.filter(s=>s.status==="TRADING" && s.quoteAsset==="USDT")
+.map(s=>s.symbol)
+.sort();
+
+$("coinList").innerHTML=allSymbols
+.map(s=>`<option value="${s}">`)
+.join("");
+
+$("marketStatus").textContent=
+"Binance کے "+allSymbols.length+
+" فعال USDT کوائنز کی فہرست لوڈ ہو گئی۔";
+
+}catch(e){
+
+$("marketStatus").textContent=
+"کوائن لسٹ لوڈ نہیں ہوئی۔ انٹرنیٹ چیک کریں۔";
+
+}
+
+}
+
+function getStatus(item,price){
+
+if(!Number.isFinite(price)){
+return {text:"قیمت دستیاب نہیں",cls:"wait"};
+}
+
+let target=item.target;
+
+let reached=item.direction==="up"
+?price>=target
+:price<=target;
+
+if(reached){
+return {text:"🎯 ٹارگٹ پہنچ گیا",cls:"hit"};
+}
+
+let distance=Math.abs(target-price)/target*100;
+
+if(distance<=item.nearPercent){
+return {text:"⚠️ ٹارگٹ قریب ہے",cls:"near"};
+}
+
+return {text:"انتظار کریں",cls:"wait"};
+
+}
+
+function render(){
+
+let totalValue=0;
+let totalPL=0;
+
+$("tableBody").innerHTML=coins.map((item,index)=>{
+
+let current=prices[item.symbol];
+
+let value=Number.isFinite(current)
+?current*item.quantity:0;
+
+let pl=Number.isFinite(current)
+?(current-item.buyPrice)*item.quantity:0;
+
+totalValue+=value;
+totalPL+=pl;
+
+let status=getStatus(item,current);
+
+return `
+<tr>
+<td><b>${item.symbol}</b></td>
+<td>${formatPrice(item.buyPrice)}</td>
+<td>${current?formatPrice(current):"—"}</td>
+<td>${formatPrice(item.quantity)}</td>
+<td>$${money(value)}</td>
+<td class="${pl>=0?'good':'bad'}">
+${pl>=0?'+':''}$${money(pl)}
+</td>
+<td>${formatPrice(item.target)}</td>
+<td>
+<span class="status ${status.cls}">
+${status.text}
+</span>
+</td>
+<td>
+<button class="red" onclick="removeCoin(${index})">
+حذف
+</button>
+</td>
+</tr>
+`;
+
+}).join("");
+
+if(coins.length===0){
+
+$("tableBody").innerHTML=
+'<tr><td colspan="9">ابھی کوئی کوائن شامل نہیں کیا گیا۔</td></tr>';
+
+}
+
+$("coinCount").textContent=coins.length;
+
+$("totalValue").textContent="$"+money(totalValue);
+
+$("totalPL").textContent=
+(totalPL>=0?"+":"-")+"$"+money(Math.abs(totalPL));
+
+$("totalPL").style.color=
+totalPL>=0?"#08783f":"#b42318";
+
+}
+
+function removeCoin(index){
+
+if(confirm("کیا آپ یہ کوائن حذف کرنا چاہتے ہیں؟")){
+
+coins.splice(index,1);
+save();
+
+}
+
+}
+
+function beep(){
+
+if(!soundEnabled)return;
+
+try{
+
+let ctx=new(window.AudioContext||window.webkitAudioContext)();
+
+let osc=ctx.createOscillator();
+let gain=ctx.createGain();
+
+osc.connect(gain);
+gain.connect(ctx.destination);
+
+osc.frequency.value=900;
+gain.gain.value=0.15;
+
+osc.start();
+osc.stop(ctx.currentTime+0.4);
+
+}catch(e){}
+
+}
+
+function sendAlert(item,type){
+
+let alertKey=item.symbol+"_"+item.target+"_"+type;
+
+if(alerted[alertKey])return;
+
+alerted[alertKey]=true;
+
+beep();
+
+if("Notification" in window &&
+Notification.permission==="granted"){
+
+new Notification("JANJUA PRICE ALERT",{
+
+body:item.symbol+
+" — "+
+(type==="hit"?"ٹارگٹ پہنچ گیا":"ٹارگٹ قریب ہے")+
+" — "+item.target+" USDT"
+
+});
+
+}
+
+}
+
+async function refreshPrices(){
+
+if(coins.length===0){
+
+render();
+
+$("marketStatus").textContent=
+"کوائن شامل کریں تاکہ مارکیٹ رپورٹ شروع ہو سکے۔";
+
+return;
+
+}
+
+try{
+
+const symbols=[...new Set(coins.map(c=>c.symbol))];
+
+const responses=await Promise.all(
+
+symbols.map(symbol=>
+
+fetch(
+"https://api.binance.com/api/v3/ticker/price?symbol="+symbol
+).then(r=>{
+
+if(!r.ok)throw new Error("API error");
+
+return r.json();
+
+})
+
+)
+
+);
+
+responses.forEach(data=>{
+
+prices[data.symbol]=Number(data.price);
+
+});
+
+coins.forEach(item=>{
+
+let current=prices[item.symbol];
+
+let status=getStatus(item,current);
+
+if(status.cls==="near"){
+
+sendAlert(item,"near");
+
+}
+
+if(status.cls==="hit"){
+
+sendAlert(item,"hit");
+
+}
+
+});
+
+render();
+
+$("marketStatus").textContent=
+"لائیو مارکیٹ اپ ڈیٹ کامیاب: "+
+new Date().toLocaleTimeString();
+
+}catch(e){
+
+$("marketStatus").textContent=
+"مارکیٹ اپ ڈیٹ ناکام۔ انٹرنیٹ یا Binance API چیک کریں۔";
+
+}
+
+}
+
+$("addBtn").onclick=()=>{
+
+let symbol=$("coinSearch").value.trim().toUpperCase();
+
+let buyPrice=Number($("buyPrice").value);
+
+let quantity=Number($("quantity").value);
+
+let target=Number($("targetPrice").value);
+
+let direction=$("direction").value;
+
+let nearPercent=Number($("nearPercent").value);
+
+if(!symbol.endsWith("USDT")){
+
+alert("USDT جوڑی درج کریں، مثال BTCUSDT");
+return;
+
+}
+
+if(!allSymbols.includes(symbol)){
+
+alert("براہ کرم Binance کی فعال USDT کوائن لسٹ سے درست کوائن منتخب کریں۔");
+return;
+
+}
+
+if(!(buyPrice>0 && quantity>0 && target>0 && nearPercent>=0)){
+
+alert("تمام قیمتیں، مقدار اور ٹارگٹ درست درج کریں۔");
+return;
+
+}
+
+coins.push({
+
+symbol,
+buyPrice,
+quantity,
+target,
+direction,
+nearPercent
+
+});
+
+save();
+
+refreshPrices();
+
+$("coinSearch").value="";
+$("buyPrice").value="";
+$("quantity").value="";
+$("targetPrice").value="";
+
+};
+
+$("refreshBtn").onclick=refreshPrices;
+
+$("notifyBtn").onclick=async()=>{
+
+if(!("Notification" in window)){
+
+alert("آپ کے براؤزر میں نوٹیفکیشن دستیاب نہیں۔");
+return;
+
+}
+
+let permission=await Notification.requestPermission();
+
+alert(permission==="granted"
+?"نوٹیفکیشن آن ہو گیا۔"
+:"نوٹیفکیشن کی اجازت نہیں ملی۔");
+
+};
+
+$("soundBtn").onclick=()=>{
+
+soundEnabled=!soundEnabled;
+
+$("soundBtn").textContent=
+soundEnabled?"🔊 آواز آن":"🔇 آواز آف";
+
+if(soundEnabled)beep();
+
+};
+
+$("saveSettings").onclick=()=>{
+
+let pkr=Number($("pkrRate").value);
+
+let seconds=Number($("refreshSeconds").value);
+
+if(!(pkr>0 && seconds>=5)){
+
+alert("درست ریٹ اور ریفریش سیکنڈ درج کریں۔");
+return;
+
+}
+
+localStorage.setItem("janjua_pkr",pkr);
+localStorage.setItem("janjua_refresh",seconds);
+
+startAutoRefresh();
+
+alert("سیٹنگ محفوظ ہو گئی۔");
+
+};
+
+function startAutoRefresh(){
+
+if(timer)clearInterval(timer);
+
+let seconds=Number(
+localStorage.getItem("janjua_refresh")||10
+);
+
+timer=setInterval(refreshPrices,seconds*1000);
+
+}
+
+$("pkrRate").value=
+localStorage.getItem("janjua_pkr")||280;
+
+$("refreshSeconds").value=
+localStorage.getItem("janjua_refresh")||10;
+
+loadCoinList();
+
+render();
+
+refreshPrices();
+
+startAutoRefresh();
+
+</script>
+
+</body>
+</html>
