@@ -1,187 +1,51 @@
+
 <!DOCTYPE html>
 <html lang="ur" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>JANJUA CRYPTO PRICE ALERT PRO</title>
 
 <style>
 *{box-sizing:border-box}
-
-body{
-margin:0;
-font-family:Arial,Tahoma,sans-serif;
-background:#eef2f7;
-color:#14213d;
-}
-
-header{
-background:linear-gradient(135deg,#061d49,#08783f);
-color:white;
-padding:18px;
-text-align:center;
-}
-
+body{margin:0;font-family:Arial,Tahoma,sans-serif;background:#eef2f7;color:#14213d}
+header{background:linear-gradient(135deg,#061d49,#08783f);color:white;padding:18px;text-align:center}
 header h1{margin:0;font-size:23px}
 header p{margin:8px 0 0;font-size:13px}
-
-nav{
-background:#09234d;
-display:flex;
-justify-content:center;
-flex-wrap:wrap;
-gap:8px;
-padding:10px;
-}
-
-nav a{
-color:white;
-text-decoration:none;
-padding:10px 15px;
-border-radius:8px;
-font-size:14px;
-}
-
+nav{background:#09234d;display:flex;justify-content:center;flex-wrap:wrap;gap:8px;padding:10px}
+nav a{color:white;text-decoration:none;padding:10px 15px;border-radius:8px;font-size:14px}
 nav a:hover{background:#08783f}
-
-.container{
-max-width:1100px;
-margin:auto;
-padding:12px;
-}
-
-.card{
-background:white;
-padding:15px;
-border-radius:14px;
-margin-bottom:14px;
-box-shadow:0 3px 10px #0001;
-}
-
-h2{
-font-size:18px;
-margin-top:0;
-}
-
-.grid{
-display:grid;
-grid-template-columns:repeat(2,minmax(0,1fr));
-gap:12px;
-}
-
-label{
-display:block;
-font-weight:bold;
-font-size:13px;
-margin-bottom:6px;
-}
-
-input,select,button{
-width:100%;
-padding:12px;
-border:1px solid #cbd5e1;
-border-radius:9px;
-font-size:15px;
-}
-
-button{
-background:#08783f;
-color:white;
-border:none;
-font-weight:bold;
-cursor:pointer;
-margin-top:8px;
-}
-
+.container{max-width:1100px;margin:auto;padding:12px}
+.card{background:white;padding:15px;border-radius:14px;margin-bottom:14px;box-shadow:0 3px 10px #0001}
+h2{font-size:18px;margin-top:0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+label{display:block;font-weight:bold;font-size:13px;margin-bottom:6px}
+input,select,button{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:9px;font-size:15px}
+button{background:#08783f;color:white;border:none;font-weight:bold;cursor:pointer;margin-top:8px}
 button:hover{opacity:.9}
-
 .blue{background:#0b3a82}
 .red{background:#b42318}
 .yellow{background:#eab308;color:#111}
 .purple{background:#6d28d9}
 .orange{background:#ea580c}
-
 .tablewrap{overflow-x:auto}
-
-table{
-width:100%;
-border-collapse:collapse;
-min-width:750px;
-font-size:13px;
-}
-
-th,td{
-padding:10px 7px;
-border-bottom:1px solid #e2e8f0;
-text-align:center;
-}
-
+table{width:100%;border-collapse:collapse;min-width:750px;font-size:13px}
+th,td{padding:10px 7px;border-bottom:1px solid #e2e8f0;text-align:center}
 th{background:#e8eef7}
-
 .good{color:#08783f;font-weight:bold}
 .bad{color:#b42318;font-weight:bold}
-
-.status{
-padding:5px 8px;
-border-radius:6px;
-font-weight:bold;
-display:inline-block;
-}
-
+.status{padding:5px 8px;border-radius:6px;font-weight:bold;display:inline-block}
 .hit{background:#d1fae5;color:#065f46}
 .near{background:#fef3c7;color:#92400e}
 .wait{background:#e2e8f0;color:#334155}
-
-.info{
-font-size:12px;
-color:#64748b;
-line-height:1.7;
-}
-
-.stats{
-display:grid;
-grid-template-columns:repeat(3,minmax(0,1fr));
-gap:10px;
-}
-
-.stat{
-background:#f1f5f9;
-padding:12px;
-border-radius:10px;
-text-align:center;
-}
-
-.stat b{
-display:block;
-font-size:18px;
-margin-top:8px;
-}
-
-.toneBox{
-background:#f5f3ff;
-border:1px solid #ddd6fe;
-padding:14px;
-border-radius:12px;
-margin-top:14px;
-}
-
-.toneBox label{
-color:#5b21b6;
-font-size:15px;
-}
-
-.toneBox select{
-border:1px solid #a78bfa;
-background:white;
-}
-
-.toneButtons{
-display:grid;
-grid-template-columns:1fr 1fr;
-gap:10px;
-}
-
+.info{font-size:12px;color:#64748b;line-height:1.7}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.stat{background:#f1f5f9;padding:12px;border-radius:10px;text-align:center}
+.stat b{display:block;font-size:18px;margin-top:8px}
+.toneBox{background:#f5f3ff;border:1px solid #ddd6fe;padding:14px;border-radius:12px;margin-top:14px}
+.toneBox label{color:#5b21b6;font-size:15px}
+.toneBox select{border:1px solid #a78bfa;background:white}
+.toneButtons{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 @media(max-width:600px){
 header h1{font-size:19px}
 nav{justify-content:space-around}
@@ -253,8 +117,8 @@ nav a{padding:8px;font-size:12px}
 <button id="addBtn">کوائن محفوظ کریں</button>
 
 <p class="info">
-آپ خریداری کی قیمت، مقدار اور ٹارگٹ درج کریں۔
-ایپ Binance کی موجودہ قیمت کے ساتھ آپ کے ٹارگٹ کا موازنہ کرے گی۔
+خریداری کی قیمت، مقدار اور ٹارگٹ درج کریں۔
+ایپ Binance کی موجودہ قیمت کے ساتھ ٹارگٹ کا موازنہ کرے گی۔
 </p>
 </section>
 
@@ -262,47 +126,31 @@ nav a{padding:8px;font-size:12px}
 <h2>📊 مارکیٹ رپورٹ</h2>
 
 <div class="stats">
-
-<div class="stat">
-موجودہ کوائنز
-<b id="coinCount">0</b>
+<div class="stat">موجودہ کوائنز<b id="coinCount">0</b></div>
+<div class="stat">مجموعی موجودہ ویلیو<b id="totalValue">$0</b></div>
+<div class="stat">مجموعی نفع / نقصان<b id="totalPL">$0</b></div>
 </div>
 
-<div class="stat">
-مجموعی موجودہ ویلیو
-<b id="totalValue">$0</b>
-</div>
-
-<div class="stat">
-مجموعی نفع / نقصان
-<b id="totalPL">$0</b>
-</div>
-
-</div>
-
-<p id="marketStatus" class="info">
-Binance سے مارکیٹ ڈیٹا حاصل کیا جا رہا ہے۔
-</p>
+<p id="marketStatus" class="info">Binance سے مارکیٹ ڈیٹا حاصل کیا جا رہا ہے۔</p>
 
 <button class="blue" id="refreshBtn">🔄 ابھی ریفریش کریں</button>
 <button class="blue" id="notifyBtn">🔔 موبائل نوٹیفکیشن آن کریں</button>
 <button class="yellow" id="soundBtn">🔊 آواز آن / آف</button>
 
 <div class="toneBox">
-
-<label>🎵 اپنی پسند کی فینسی الرٹ ٹون منتخب کریں</label>
+<label>🎵 اپنی پسند کی فینسی میوزیکل ٹون منتخب کریں</label>
 
 <select id="toneSelect">
-<option value="1">Tone 1 — Fancy Bell 🔔</option>
-<option value="2">Tone 2 — Digital Melody 🎶</option>
-<option value="3">Tone 3 — Sweet Chime ✨</option>
-<option value="4">Tone 4 — Alert Siren 🚨</option>
-<option value="5">Tone 5 — Piano Fancy 🎹</option>
-<option value="6">Tone 6 — Magic Sound 🪄</option>
-<option value="7">Tone 7 — Premium Notification 💎</option>
-<option value="8">Tone 8 — Rising Alert 📈</option>
-<option value="9">Tone 9 — Crystal Bell 💠</option>
-<option value="10">Tone 10 — Super Fancy 🎵</option>
+<option value="1">Tone 1 — Arabic Royal Melody</option>
+<option value="2">Tone 2 — Arabic Hijaz Melody</option>
+<option value="3">Tone 3 — Desert Musical Alert</option>
+<option value="4">Tone 4 — Arabian Celebration</option>
+<option value="5">Tone 5 — Oud Style Melody</option>
+<option value="6">Tone 6 — Arabic Rising Melody</option>
+<option value="7">Tone 7 — Royal Notification</option>
+<option value="8">Tone 8 — Luxury Bell Melody</option>
+<option value="9">Tone 9 — Long Musical Siren</option>
+<option value="10">Tone 10 — Super Fancy Melody</option>
 </select>
 
 <div class="toneButtons">
@@ -311,9 +159,9 @@ Binance سے مارکیٹ ڈیٹا حاصل کیا جا رہا ہے۔
 </div>
 
 <p class="info">
-آپ اپنی پسند کی ٹون منتخب کریں۔ ٹارگٹ قریب آنے یا پہنچنے پر یہی ٹون بجے گی۔
+ہر ٹون لمبی میلوڈی پر مشتمل ہے۔ ٹارگٹ قریب آنے یا پہنچنے پر منتخب ٹون بجے گی۔
+آواز موبائل کے میڈیا والیوم پر بھی منحصر ہے۔
 </p>
-
 </div>
 
 </section>
@@ -322,9 +170,7 @@ Binance سے مارکیٹ ڈیٹا حاصل کیا جا رہا ہے۔
 <h2>📋 آپ کے کوائنز کا ریکارڈ</h2>
 
 <div class="tablewrap">
-
 <table>
-
 <thead>
 <tr>
 <th>کوائن</th>
@@ -338,20 +184,15 @@ Binance سے مارکیٹ ڈیٹا حاصل کیا جا رہا ہے۔
 <th>حذف</th>
 </tr>
 </thead>
-
 <tbody id="tableBody"></tbody>
-
 </table>
-
 </div>
-
 </section>
 
 <section class="card" id="settings">
 <h2>⚙️ سیٹنگ</h2>
 
 <div class="grid">
-
 <div>
 <label>USDT سے PKR ریٹ</label>
 <input id="pkrRate" type="number" value="280">
@@ -361,7 +202,6 @@ Binance سے مارکیٹ ڈیٹا حاصل کیا جا رہا ہے۔
 <label>خودکار ریفریش (سیکنڈ)</label>
 <input id="refreshSeconds" type="number" value="10" min="5">
 </div>
-
 </div>
 
 <button id="saveSettings">سیٹنگ محفوظ کریں</button>
@@ -370,7 +210,6 @@ Binance سے مارکیٹ ڈیٹا حاصل کیا جا رہا ہے۔
 تمام ریکارڈ اسی براؤزر کے Local Storage میں محفوظ ہوتا ہے۔
 ایپ خود خرید و فروخت نہیں کرتی۔ یہ صرف قیمتوں کی نگرانی اور الرٹ فراہم کرتی ہے۔
 </p>
-
 </section>
 
 </div>
@@ -381,19 +220,15 @@ const STORAGE_KEY="janjua_crypto_price_alert_pro";
 const TONE_KEY="janjua_selected_tone";
 
 let coins=JSON.parse(localStorage.getItem(STORAGE_KEY)||"[]");
-
 let prices={};
 let soundEnabled=true;
 let alerted={};
 let timer=null;
 let allSymbols=[];
-
 let selectedTone=Number(localStorage.getItem(TONE_KEY)||1);
 let audioContext=null;
 
 const $=id=>document.getElementById(id);
-
-/* RECORD SAVE */
 
 function save(){
 localStorage.setItem(STORAGE_KEY,JSON.stringify(coins));
@@ -401,31 +236,24 @@ render();
 }
 
 function money(n){
-return Number(n).toLocaleString("en-US",{
-maximumFractionDigits:4
-});
+return Number(n).toLocaleString("en-US",{maximumFractionDigits:4});
 }
 
 function formatPrice(n){
-return Number(n).toLocaleString("en-US",{
-maximumFractionDigits:8
-});
+return Number(n).toLocaleString("en-US",{maximumFractionDigits:8});
 }
 
 /* BINANCE COIN LIST */
 
 async function loadCoinList(){
-
 try{
-
-const res=await fetch(
-"https://api.binance.com/api/v3/exchangeInfo"
-);
+const res=await fetch("https://api.binance.com/api/v3/exchangeInfo");
+if(!res.ok)throw new Error("API error");
 
 const data=await res.json();
 
 allSymbols=data.symbols
-.filter(s=>s.status==="TRADING" && s.quoteAsset==="USDT")
+.filter(s=>s.status==="TRADING"&&s.quoteAsset==="USDT")
 .map(s=>s.symbol)
 .sort();
 
@@ -434,19 +262,14 @@ $("coinList").innerHTML=allSymbols
 .join("");
 
 $("marketStatus").textContent=
-"Binance کے "+allSymbols.length+
-" فعال USDT کوائنز کی فہرست لوڈ ہو گئی۔";
+"Binance کے "+allSymbols.length+" فعال USDT کوائنز کی فہرست لوڈ ہو گئی۔";
 
 }catch(e){
-
-$("marketStatus").textContent=
-"کوائن لسٹ لوڈ نہیں ہوئی۔ انٹرنیٹ چیک کریں۔";
-
+$("marketStatus").textContent="کوائن لسٹ لوڈ نہیں ہوئی۔ انٹرنیٹ چیک کریں۔";
+}
 }
 
-}
-
-/* TARGET STATUS */
+/* STATUS */
 
 function getStatus(item,price){
 
@@ -471,10 +294,9 @@ return {text:"⚠️ ٹارگٹ قریب ہے",cls:"near"};
 }
 
 return {text:"انتظار کریں",cls:"wait"};
-
 }
 
-/* DISPLAY RECORDS */
+/* RENDER */
 
 function render(){
 
@@ -485,11 +307,8 @@ $("tableBody").innerHTML=coins.map((item,index)=>{
 
 let current=prices[item.symbol];
 
-let value=Number.isFinite(current)
-?current*item.quantity:0;
-
-let pl=Number.isFinite(current)
-?(current-item.buyPrice)*item.quantity:0;
+let value=Number.isFinite(current)?current*item.quantity:0;
+let pl=Number.isFinite(current)?(current-item.buyPrice)*item.quantity:0;
 
 totalValue+=value;
 totalPL+=pl;
@@ -503,96 +322,66 @@ return `
 <td>${Number.isFinite(current)?formatPrice(current):"—"}</td>
 <td>${formatPrice(item.quantity)}</td>
 <td>$${money(value)}</td>
-<td class="${pl>=0?'good':'bad'}">
-${pl>=0?'+':''}$${money(pl)}
-</td>
+<td class="${pl>=0?'good':'bad'}">${pl>=0?'+':''}$${money(pl)}</td>
 <td>${formatPrice(item.target)}</td>
-<td>
-<span class="status ${status.cls}">
-${status.text}
-</span>
-</td>
-<td>
-<button class="red" onclick="removeCoin(${index})">
-حذف
-</button>
-</td>
-</tr>
-`;
+<td><span class="status ${status.cls}">${status.text}</span></td>
+<td><button class="red" onclick="removeCoin(${index})">حذف</button></td>
+</tr>`;
 
 }).join("");
 
 if(coins.length===0){
-
 $("tableBody").innerHTML=
 '<tr><td colspan="9">ابھی کوئی کوائن شامل نہیں کیا گیا۔</td></tr>';
-
 }
 
 $("coinCount").textContent=coins.length;
-
 $("totalValue").textContent="$"+money(totalValue);
-
-$("totalPL").textContent=
-(totalPL>=0?"+":"-")+"$"+money(Math.abs(totalPL));
-
-$("totalPL").style.color=
-totalPL>=0?"#08783f":"#b42318";
-
+$("totalPL").textContent=(totalPL>=0?"+":"-")+"$"+money(Math.abs(totalPL));
+$("totalPL").style.color=totalPL>=0?"#08783f":"#b42318";
 }
-
-/* DELETE COIN */
 
 function removeCoin(index){
-
 if(confirm("کیا آپ یہ کوائن حذف کرنا چاہتے ہیں؟")){
-
 coins.splice(index,1);
 save();
-
+}
 }
 
-}
-
-/* FANCY TONE SYSTEM */
-
-function getAudioContext(){
-
-if(!audioContext){
-
-audioContext=new(
-window.AudioContext||window.webkitAudioContext
-)();
-
-}
-
-return audioContext;
-
-}
+/* 10 LONG MUSICAL TONES */
 
 const melodies={
 
-1:[880,1320,1760],
+1:[[659,.35],[784,.35],[880,.45],[1046,.5],[880,.35],[784,.35],[659,.45],[523,.6],[659,.35],[880,.35],[1046,.5],[1318,.7]],
 
-2:[523,659,784,1046],
+2:[[440,.4],[523,.4],[622,.5],[698,.4],[622,.4],[523,.5],[440,.4],[349,.6],[440,.4],[523,.4],[622,.5],[784,.7]],
 
-3:[1046,1318,1568],
+3:[[784,.35],[880,.35],[1046,.45],[1175,.5],[1046,.35],[880,.35],[784,.5],[659,.6],[784,.4],[1046,.4],[1175,.5],[1568,.8]],
 
-4:[600,900,600,1200,600],
+4:[[523,.3],[659,.3],[784,.4],[1046,.5],[1175,.3],[1046,.3],[880,.4],[784,.5],[659,.3],[784,.3],[1046,.4],[1318,.7]],
 
-5:[523,659,784,659,523],
+5:[[392,.4],[494,.4],[587,.5],[659,.5],[587,.4],[494,.4],[392,.5],[330,.6],[392,.4],[494,.4],[659,.5],[784,.8]],
 
-6:[784,1046,1318,1568],
+6:[[523,.3],[622,.3],[740,.4],[831,.5],[740,.3],[622,.3],[523,.5],[440,.6],[523,.3],[622,.3],[831,.5],[1046,.8]],
 
-7:[880,1175,1568,1175],
+7:[[880,.4],[1046,.4],[1318,.5],[1568,.6],[1318,.4],[1046,.4],[880,.5],[784,.6],[880,.4],[1175,.4],[1568,.5],[1760,.8]],
 
-8:[500,700,900,1200,1500],
+8:[[659,.3],[831,.3],[988,.4],[1244,.5],[988,.3],[831,.3],[659,.5],[523,.6],[659,.3],[831,.3],[1244,.5],[1568,.8]],
 
-9:[1318,1568,2093],
+9:[[440,.3],[660,.3],[880,.4],[1100,.5],[880,.3],[660,.3],[440,.5],[550,.6],[660,.3],[880,.3],[1100,.5],[1320,.8]],
 
-10:[660,880,1320,1760,1320,880]
+10:[[523,.3],[659,.3],[784,.4],[932,.5],[1046,.4],[932,.3],[784,.4],[659,.5],[523,.3],[659,.3],[880,.4],[1046,.5],[1318,.5],[1568,.8]]
 
 };
+
+/* AUDIO */
+
+function getAudioContext(){
+if(!audioContext){
+audioContext=new(window.AudioContext||window.webkitAudioContext)();
+}
+return audioContext;
+}
 
 function playFancyTone(){
 
@@ -606,55 +395,64 @@ if(ctx.state==="suspended"){
 ctx.resume();
 }
 
-const tone=Number(selectedTone);
-const notes=melodies[tone]||melodies[1];
+const notes=melodies[Number(selectedTone)]||melodies[1];
 
-notes.forEach((freq,index)=>{
+const master=ctx.createGain();
+const compressor=ctx.createDynamicsCompressor();
+
+master.gain.value=0.75;
+
+compressor.threshold.value=-12;
+compressor.knee.value=10;
+compressor.ratio.value=8;
+compressor.attack.value=0.003;
+compressor.release.value=0.25;
+
+master.connect(compressor);
+compressor.connect(ctx.destination);
+
+let startTime=ctx.currentTime+0.05;
+
+notes.forEach((note,index)=>{
+
+let frequency=note[0];
+let duration=note[1];
 
 let osc=ctx.createOscillator();
 let gain=ctx.createGain();
 
-let start=ctx.currentTime+index*0.20;
-
-if(tone===4){
-osc.type="sawtooth";
-}
-else if(tone===5){
 osc.type="triangle";
+
+osc.frequency.setValueAtTime(frequency,startTime);
+
+if(index%3===0){
+osc.detune.setValueAtTime(5,startTime);
 }
-else if(tone===6){
-osc.type="sine";
-}
-else{
-osc.type="triangle";
-}
 
-osc.frequency.setValueAtTime(freq,start);
-
-gain.gain.setValueAtTime(0.001,start);
-
-gain.gain.linearRampToValueAtTime(
-0.18,
-start+0.03
-);
-
-gain.gain.exponentialRampToValueAtTime(
-0.001,
-start+0.18
-);
+gain.gain.setValueAtTime(0.001,startTime);
+gain.gain.linearRampToValueAtTime(0.7,startTime+0.04);
+gain.gain.setValueAtTime(0.55,startTime+duration*0.65);
+gain.gain.exponentialRampToValueAtTime(0.001,startTime+duration);
 
 osc.connect(gain);
-gain.connect(ctx.destination);
+gain.connect(master);
 
-osc.start(start);
-osc.stop(start+0.19);
+osc.start(startTime);
+osc.stop(startTime+duration+0.03);
+
+startTime+=duration+0.04;
 
 });
 
+setTimeout(()=>{
+try{
+master.disconnect();
+compressor.disconnect();
+}catch(e){}
+},Math.max(1000,(startTime-ctx.currentTime+1)*1000));
+
 }catch(e){
-
 console.log("Audio Error",e);
-
 }
 
 }
@@ -663,7 +461,7 @@ function beep(){
 playFancyTone();
 }
 
-/* PRICE ALERT */
+/* ALERT */
 
 function sendAlert(item,type){
 
@@ -675,35 +473,26 @@ alerted[alertKey]=true;
 
 beep();
 
-if("Notification" in window &&
-Notification.permission==="granted"){
+if("Notification" in window&&Notification.permission==="granted"){
 
 new Notification("JANJUA PRICE ALERT",{
-
-body:item.symbol+
-" — "+
+body:item.symbol+" — "+
 (type==="hit"?"ٹارگٹ پہنچ گیا":"ٹارگٹ قریب ہے")+
 " — "+item.target+" USDT"
-
 });
 
 }
 
 }
 
-/* BINANCE LIVE PRICES */
+/* REFRESH BINANCE */
 
 async function refreshPrices(){
 
 if(coins.length===0){
-
 render();
-
-$("marketStatus").textContent=
-"کوائن شامل کریں تاکہ مارکیٹ رپورٹ شروع ہو سکے۔";
-
+$("marketStatus").textContent="کوائن شامل کریں تاکہ مارکیٹ رپورٹ شروع ہو سکے۔";
 return;
-
 }
 
 try{
@@ -711,33 +500,22 @@ try{
 const symbols=[...new Set(coins.map(c=>c.symbol))];
 
 const responses=await Promise.all(
-
 symbols.map(symbol=>
-
-fetch(
-"https://api.binance.com/api/v3/ticker/price?symbol="+symbol
-).then(r=>{
-
+fetch("https://api.binance.com/api/v3/ticker/price?symbol="+symbol)
+.then(r=>{
 if(!r.ok)throw new Error("API error");
-
 return r.json();
-
 })
-
 )
-
 );
 
 responses.forEach(data=>{
-
 prices[data.symbol]=Number(data.price);
-
 });
 
 coins.forEach(item=>{
 
 let current=prices[item.symbol];
-
 let status=getStatus(item,current);
 
 if(status.cls==="near"){
@@ -753,8 +531,7 @@ sendAlert(item,"hit");
 render();
 
 $("marketStatus").textContent=
-"لائیو مارکیٹ اپ ڈیٹ کامیاب: "+
-new Date().toLocaleTimeString();
+"لائیو مارکیٹ اپ ڈیٹ کامیاب: "+new Date().toLocaleTimeString();
 
 }catch(e){
 
@@ -770,51 +547,30 @@ $("marketStatus").textContent=
 $("addBtn").onclick=()=>{
 
 let symbol=$("coinSearch").value.trim().toUpperCase();
-
 let buyPrice=Number($("buyPrice").value);
-
 let quantity=Number($("quantity").value);
-
 let target=Number($("targetPrice").value);
-
 let direction=$("direction").value;
-
 let nearPercent=Number($("nearPercent").value);
 
 if(!symbol.endsWith("USDT")){
-
 alert("USDT جوڑی درج کریں، مثال BTCUSDT");
 return;
-
 }
 
 if(!allSymbols.includes(symbol)){
-
 alert("براہ کرم Binance کی فعال USDT کوائن لسٹ سے درست کوائن منتخب کریں۔");
 return;
-
 }
 
-if(!(buyPrice>0 && quantity>0 && target>0 && nearPercent>=0)){
-
+if(!(buyPrice>0&&quantity>0&&target>0&&nearPercent>=0)){
 alert("تمام قیمتیں، مقدار اور ٹارگٹ درست درج کریں۔");
 return;
-
 }
 
-coins.push({
-
-symbol,
-buyPrice,
-quantity,
-target,
-direction,
-nearPercent
-
-});
+coins.push({symbol,buyPrice,quantity,target,direction,nearPercent});
 
 save();
-
 refreshPrices();
 
 $("coinSearch").value="";
@@ -824,84 +580,59 @@ $("targetPrice").value="";
 
 };
 
-/* REFRESH BUTTON */
+/* BUTTONS */
 
 $("refreshBtn").onclick=refreshPrices;
-
-/* NOTIFICATIONS */
 
 $("notifyBtn").onclick=async()=>{
 
 if(!("Notification" in window)){
-
 alert("آپ کے براؤزر میں نوٹیفکیشن دستیاب نہیں۔");
 return;
-
 }
 
 let permission=await Notification.requestPermission();
 
-alert(permission==="granted"
-?"نوٹیفکیشن آن ہو گیا۔"
-:"نوٹیفکیشن کی اجازت نہیں ملی۔");
+alert(permission==="granted"?"نوٹیفکیشن آن ہو گیا۔":"نوٹیفکیشن کی اجازت نہیں ملی۔");
 
 };
-
-/* SOUND ON / OFF */
 
 $("soundBtn").onclick=()=>{
 
 soundEnabled=!soundEnabled;
 
-$("soundBtn").textContent=
-soundEnabled?"🔊 آواز آن":"🔇 آواز آف";
+$("soundBtn").textContent=soundEnabled?"🔊 آواز آن":"🔇 آواز آف";
 
 if(soundEnabled){
-
 playFancyTone();
-
 }
 
 };
-
-/* TONE SELECT */
 
 $("toneSelect").value=selectedTone;
 
 $("toneSelect").onchange=function(){
-
 selectedTone=Number(this.value);
-
 localStorage.setItem(TONE_KEY,selectedTone);
-
 };
-
-/* PREVIEW TONE */
 
 $("previewTone").onclick=()=>{
 
 selectedTone=Number($("toneSelect").value);
-
 localStorage.setItem(TONE_KEY,selectedTone);
 
 if(!soundEnabled){
-
 soundEnabled=true;
-
 $("soundBtn").textContent="🔊 آواز آن";
-
 }
 
 playFancyTone();
 
 };
 
-/* SAVE TONE */
-
 $("saveTone").onclick=()=>{
 
 selectedTone=Number($("toneSelect").value);
-
 localStorage.setItem(TONE_KEY,selectedTone);
 
 alert("آپ کی پسند کی ٹون محفوظ ہو گئی۔");
@@ -913,14 +644,11 @@ alert("آپ کی پسند کی ٹون محفوظ ہو گئی۔");
 $("saveSettings").onclick=()=>{
 
 let pkr=Number($("pkrRate").value);
-
 let seconds=Number($("refreshSeconds").value);
 
-if(!(pkr>0 && seconds>=5)){
-
+if(!(pkr>0&&seconds>=5)){
 alert("درست ریٹ اور ریفریش سیکنڈ درج کریں۔");
 return;
-
 }
 
 localStorage.setItem("janjua_pkr",pkr);
@@ -932,36 +660,24 @@ alert("سیٹنگ محفوظ ہو گئی۔");
 
 };
 
-/* AUTO REFRESH */
-
 function startAutoRefresh(){
 
 if(timer)clearInterval(timer);
 
-let seconds=Number(
-localStorage.getItem("janjua_refresh")||10
-);
+let seconds=Number(localStorage.getItem("janjua_refresh")||10);
 
 timer=setInterval(refreshPrices,seconds*1000);
 
 }
 
-/* LOAD SETTINGS */
+/* INITIALIZE */
 
-$("pkrRate").value=
-localStorage.getItem("janjua_pkr")||280;
-
-$("refreshSeconds").value=
-localStorage.getItem("janjua_refresh")||10;
-
-/* START APP */
+$("pkrRate").value=localStorage.getItem("janjua_pkr")||280;
+$("refreshSeconds").value=localStorage.getItem("janjua_refresh")||10;
 
 loadCoinList();
-
 render();
-
 refreshPrices();
-
 startAutoRefresh();
 
 </script>
